@@ -1,0 +1,73 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id         String       @id @default(uuid())
+  nim        String       @unique
+  name       String
+  password   String
+  department String
+  jabatan    String?
+  photoUrl   String?
+  role       Role         @default(USER)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  attendances Attendance[]
+}
+
+model Attendance {
+  id          String    @id @default(uuid())
+  memberId    String
+  checkIn     DateTime  @default(now())
+  checkOut    DateTime?
+  duration    Float?
+  status      Status    @default(HADIR)
+  notes       String?
+  score       Float?
+  photoInUrl  String?
+  photoOutUrl String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  member      Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+model Department {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Position {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model AppSettings {
+  id            String   @id @default("singleton")
+  statusEnabled Boolean  @default(true)
+  onTimeUntil   String   @default("09:00")
+  lateUntil     String   @default("12:00")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Status {
+  HADIR
+  TERLAMBAT
+  IZIN
+  SAKIT
+  ALPA
+}

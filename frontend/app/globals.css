@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand (Corporate Red) ─────────── */
+  --color-brand:       #D62828;
+  --color-brand-dark:  #B91C1C;
+  --color-brand-dim:   #FEF2F2;
+  --color-brand-muted: #FECACA;
+
+  /* ── Navy (Secondary Dark) ─────────── */
+  --color-navy:        #1F2937;
+  --color-navy-dark:   #111827;
+  --color-navy-mid:    #374151;
+
+  /* ── Accent (Amber) ────────────────── */
+  --color-accent:      #F59E0B;
+  --color-accent-dim:  #FEF3C7;
+
+  /* ── Surface ───────────────────────── */
+  --color-page:        #F5F7FA;
+  --color-card:        #FFFFFF;
+  --color-border:      #E5E7EB;
+  --color-text:        #111827;
+}
+
+body {
+  background: #F5F7FA;
+  color: #111827;
+}
+
+html { scroll-behavior: smooth; }
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; }
